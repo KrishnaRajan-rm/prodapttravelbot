@@ -37,7 +37,20 @@ Generated artifacts from the real run:
 - Execution Trace & History: `generated/demo_trace.json`
 - Retrieval Benchmark: `generated/retrieval_benchmark.json`
 
-### Launch Local Web UI (Streamlit)
+### Launch Local Web UI (React + FastAPI — Recommended)
+Terminal 1 (FastAPI Backend):
+```powershell
+uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+Terminal 2 (React Vite Frontend):
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173`.
+
+### Launch Alternative Streamlit UI
 ```powershell
 streamlit run app.py
 ```

@@ -74,6 +74,27 @@ class TestDisruptions(unittest.TestCase):
         out_b = next(b for b in cur_ver["bookings"] if b["booking_id"] == "BOOK_OUTBOUND_01")
         self.assertEqual(out_b["source_record_id"], "FLT_DEL_GOI_001")
 
+    def test_voluntary_hotel_change_preserves_flights_and_activities(self) -> None:
+        from audit.approval_manager import apply_customer_decisions
+        msg = "Customer request: Please change just the hotel to Palm Courtyard."
+        res = run_disruption_workflow(self.trip_id, msg, repo=self.repo, data_service=self.ds, llm=self.llm)
+        self.assertEqual(res["event"]["disruption_type"], "voluntary_change")
+        self.assertEqual(res["target_booking"]["booking_type"], "hotel")
+        self.assertFalse(res["no_good_option"])
+        rec_opt = next(o for o in res["options"] if o["option_id"] == res["recommended_option_id"])
+        self.assertIn("Palm Courtyard", rec_opt["title"])
+        self.assertIn("BOOK_OUTBOUND_01", rec_opt["preserved_booking_ids"])
+        self.assertIn("BOOK_RETURN_01", rec_opt["preserved_booking_ids"])
+
+        decisions = {c["change_item_id"]: "accept" for c in rec_opt["changes"]}
+        committed = apply_customer_decisions(self.trip_id, res["change_id"], rec_opt, decisions, self.repo, self.ds)
+        self.assertTrue(committed["committed"])
+        v3 = self.repo.get_trip_version(self.trip_id, version_number=3)
+        hotel_b = next(b for b in v3["bookings"] if b["booking_type"] == "hotel")
+        self.assertEqual(hotel_b["source_record_id"], "HTL_GOI_001")
+        out_b = next(b for b in v3["bookings"] if b["booking_id"] == "BOOK_OUTBOUND_01")
+        self.assertEqual(out_b["source_record_id"], "FLT_DEL_GOI_001")
+
 
 if __name__ == "__main__":
     unittest.main()

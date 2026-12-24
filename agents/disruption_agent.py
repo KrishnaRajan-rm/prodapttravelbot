@@ -12,9 +12,10 @@ from services.llm_provider import LLMProvider, LLMResponse
 
 
 class DisruptionEvent(BaseModel):
-    disruption_type: str = "other"  # cancellation | missed_departure | delay | hotel_issue | weather_alert | other
+    disruption_type: str = "other"  # cancellation | missed_departure | delay | hotel_issue | weather_alert | voluntary_change | other
     service_id: str | None = None
     target_booking_id: str | None = None
+    requested_replacement: str | None = None
     mode: str | None = None
     reported_time: str | None = None
     date: str | None = None
@@ -73,6 +74,8 @@ def interpret_disruption(
         dtype = "delay"
     elif "weather" in low or "storm" in low or "cyclone" in low or "rain" in low:
         dtype = "weather_alert"
+    elif any(w in low for w in ("change", "switch", "swap", "replace", "upgrade", "cheaper")):
+        dtype = "voluntary_change"
     else:
         dtype = "other"
 
@@ -83,10 +86,18 @@ def interpret_disruption(
     reported_time = f"{int(t_m.group(1).split(':')[0]):02d}:{t_m.group(1).split(':')[1]}" if t_m else None
 
     mode = None
-    for m in ("flight", "train", "bus", "hotel", "transfer", "activity"):
+    for m in ("hotel", "flight", "train", "bus", "transfer", "activity"):
         if m in low:
             mode = m
             break
+
+    # Extract optional requested target like "to Palm Courtyard"
+    req_repl = None
+    to_m = re.search(r"\bto\s+([A-Za-z0-9 _-]+?)(?:\s+and|\s+keeping|\s*\.|\s*,|$)", text, re.I)
+    if to_m:
+        cand = to_m.group(1).strip()
+        if cand.lower() not in ("goa", "hyderabad", "delhi", "chennai", "mumbai", "mysuru", "jaipur", "kochi", "bengaluru"):
+            req_repl = cand
 
     matched = _match_booking(bookings, service_id, mode, reported_time, low)
     if matched and not service_id:
@@ -96,6 +107,7 @@ def interpret_disruption(
         disruption_type=dtype,
         service_id=service_id,
         target_booking_id=matched["booking_id"] if matched else None,
+        requested_replacement=req_repl,
         mode=mode or (matched["booking_type"] if matched else None),
         reported_time=reported_time,
         date=matched["date"] if matched else None,

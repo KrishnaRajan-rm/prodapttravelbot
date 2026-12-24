@@ -279,6 +279,133 @@ def _build_option_for_transport(
     }
 
 
+def _build_option_for_hotel(
+    option_id: str,
+    candidate_h: dict[str, Any],
+    target_booking: dict[str, Any],
+    current_bookings: list[dict[str, Any]],
+    trip: dict[str, Any],
+    ds: DataService,
+) -> dict[str, Any]:
+    """Swap only the hotel (and arrival transfer destination if needed), preserving flights and activities."""
+    travellers = int(trip["travellers"])
+    nights = int(target_booking.get("details", {}).get("nights", 1))
+    rooms_needed = max(1, -(-travellers // int(candidate_h["max_guests_per_room"])))
+    new_h_cost = float(candidate_h["nightly_rate_inr"]) * nights * rooms_needed
+    old_h_cost = float(target_booking["cost_inr"])
+
+    simulated_bookings = copy.deepcopy(current_bookings)
+    changes: list[dict[str, Any]] = []
+
+    new_h_b = copy.deepcopy(target_booking)
+    new_h_b["title"] = f"{candidate_h['name']} ({candidate_h['area']}, {nights} nights)"
+    new_h_b["location"] = f"{candidate_h['area']}, {candidate_h['city']}"
+    new_h_b["source_record_id"] = candidate_h["hotel_id"]
+    new_h_b["cost_inr"] = new_h_cost
+    new_h_b["status"] = "proposed"
+    new_h_b["details"] = {
+        **target_booking.get("details", {}),
+        "nightly_rate_inr": candidate_h["nightly_rate_inr"],
+        "rooms_needed": rooms_needed,
+        "no_show_cutoff": candidate_h["no_show_cutoff"],
+        "late_checkin_until": candidate_h["late_checkin_until"],
+    }
+    changes.append(
+        {
+            "change_item_id": f"{option_id}_CHG_HOTEL",
+            "booking_id": target_booking["booking_id"],
+            "booking_type": "hotel",
+            "action": "replace",
+            "summary": (
+                f"Switch hotel to {candidate_h['name']} ({candidate_h['area']}, "
+                f"cutoff {candidate_h['no_show_cutoff']}, INR {new_h_cost:,.0f})"
+            ),
+            "cost_delta_inr": round(new_h_cost - old_h_cost, 2),
+            "new_booking": new_h_b,
+        }
+    )
+    for idx, b in enumerate(simulated_bookings):
+        if b["booking_id"] == target_booking["booking_id"]:
+            simulated_bookings[idx] = new_h_b
+
+    # Update arrival transfer only if needed to match the new hotel
+    touched_ids = {target_booking["booking_id"]}
+    outbound = next((b for b in current_bookings if b["booking_type"] == "transport" and b.get("details", {}).get("leg") == "outbound"), None)
+    trf_b = next((b for b in current_bookings if b["booking_type"] == "transfer" and b.get("details", {}).get("purpose") == "arrival"), None)
+    if trf_b and outbound:
+        arr_date = outbound.get("details", {}).get("arrival_date", outbound["date"])
+        arr_min = _hhmm_min(_hhmm(outbound["end_time"]))
+        dest = normalize_city(trip["destination_city"])
+        matching_trfs = [
+            tr for tr in ds.get_transfers()
+            if normalize_city(tr["city"]) == dest
+            and tr["status"] == "available"
+            and candidate_h["name"].lower() in tr["to"].lower()
+        ]
+        for tr in matching_trfs:
+            slots = [s for s in tr["available_slots"] if _hhmm_min(s) >= arr_min + 10]
+            if slots:
+                chosen_slot = slots[0]
+                end_hhmm = _min_to_hhmm(_hhmm_min(chosen_slot) + int(tr["duration_minutes"]))
+                new_trf = copy.deepcopy(trf_b)
+                new_trf["title"] = f"Transfer: {tr['from']} -> {tr['to']} ({tr['provider']})"
+                new_trf["start_time"] = f"{arr_date}T{chosen_slot}:00+05:30"
+                new_trf["end_time"] = f"{arr_date}T{end_hhmm}:00+05:30"
+                new_trf["source_record_id"] = tr["transfer_id"]
+                new_trf["cost_inr"] = float(tr["price_inr"])
+                new_trf["status"] = "proposed"
+                new_trf["details"] = {"purpose": "arrival", "duration_minutes": tr["duration_minutes"]}
+                touched_ids.add(trf_b["booking_id"])
+                changes.append(
+                    {
+                        "change_item_id": f"{option_id}_CHG_TRANSFER",
+                        "booking_id": trf_b["booking_id"],
+                        "booking_type": "transfer",
+                        "action": "replace",
+                        "summary": f"Update arrival transfer to {tr['transfer_id']} ({tr['from']} -> {tr['to']} at {chosen_slot})",
+                        "cost_delta_inr": round(float(tr["price_inr"]) - float(trf_b["cost_inr"]), 2),
+                        "new_booking": new_trf,
+                    }
+                )
+                for idx, b in enumerate(simulated_bookings):
+                    if b["booking_id"] == trf_b["booking_id"]:
+                        simulated_bookings[idx] = new_trf
+                break
+
+    preserved_ids = [b["booking_id"] for b in current_bookings if b["booking_id"] not in touched_ids]
+
+    import json as _json
+    prefs_map = {p["key"]: p["value"] for p in trip.get("preferences", [])}
+    fixed_events_raw = []
+    if "fixed_events" in prefs_map:
+        try:
+            fixed_events_raw = _json.loads(prefs_map["fixed_events"])
+        except Exception:
+            fixed_events_raw = []
+    trip_meta = {
+        "travellers": travellers,
+        "budget_inr": float(trip["budget_inr"]),
+        "mobility_need": prefs_map.get("mobility_need", "moderate"),
+        "start_date": trip["start_date"],
+        "fixed_events": fixed_events_raw,
+    }
+    validation = validate_itinerary(simulated_bookings, trip_meta, ds)
+    budget = calculate_budget(simulated_bookings, float(trip["budget_inr"]), travellers)
+    total_delta = round(sum(c["cost_delta_inr"] for c in changes), 2)
+
+    return {
+        "option_id": option_id,
+        "title": f"Hotel: {candidate_h['name']} ({candidate_h['area']}, INR {new_h_cost:,.0f})",
+        "feasible": validation["valid"],
+        "validation": validation,
+        "budget": budget,
+        "cost_delta_inr": total_delta,
+        "changes": changes,
+        "preserved_booking_ids": preserved_ids,
+        "simulated_bookings": simulated_bookings,
+    }
+
+
 def run_disruption_workflow(
     trip_id: str,
     message: str,
@@ -377,6 +504,34 @@ def run_disruption_workflow(
                     ds=ds,
                 )
                 options.append(opt)
+        elif target_booking["booking_type"] == "hotel":
+            dest = normalize_city(trip["destination_city"])
+            travellers = int(trip["travellers"])
+            req_name = (event.requested_replacement or "").lower()
+            h_cands = [
+                h for h in ds.get_hotels()
+                if normalize_city(h["city"]) == dest
+                and h["hotel_id"] != target_booking["source_record_id"]
+                and int(h["rooms_available"]) >= max(1, -(-travellers // int(h["max_guests_per_room"])))
+            ]
+            # Put any hotel explicitly named by customer first, then sort by cost/rating
+            h_cands.sort(
+                key=lambda h: (
+                    0 if (req_name and (req_name in h["name"].lower() or req_name in h["hotel_id"].lower())) else 1,
+                    h["nightly_rate_inr"],
+                )
+            )
+            for idx, cand_h in enumerate(h_cands[:3], start=1):
+                options.append(
+                    _build_option_for_hotel(
+                        option_id=f"OPT_{idx}",
+                        candidate_h=cand_h,
+                        target_booking=target_booking,
+                        current_bookings=bookings,
+                        trip=trip,
+                        ds=ds,
+                    )
+                )
 
         tctx["metadata"] = {"options_generated": len(options), "feasible": sum(1 for o in options if o["feasible"])}
 

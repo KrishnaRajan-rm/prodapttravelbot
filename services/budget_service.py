@@ -29,8 +29,8 @@ def calculate_budget(
             {
                 "booking_id": b["booking_id"],
                 "booking_type": btype,
-                "title": b["title"],
-                "date": b["date"],
+                "title": b.get("title", ""),
+                "date": b.get("date", ""),
                 "cost_inr": cost,
                 "status": b.get("status", "proposed"),
             }
