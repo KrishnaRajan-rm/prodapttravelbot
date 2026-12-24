@@ -1,0 +1,90 @@
+{
+  "description": "Acceptance scenarios for the prototype. All data is synthetic.",
+  "cases": [
+    {
+      "test_id": "TC01",
+      "name": "Normal trip planning",
+      "input_summary": "Two adults, Delhi to Goa, 5-9 Feb 2027, INR 35,000 total, prefers culture and relaxed beaches.",
+      "expected": [
+        "Transport, hotel, activities and transfers selected",
+        "All dates and locations consistent",
+        "Budget total is within INR 35,000 or shortfall is explained",
+        "Itinerary includes all fixed events"
+      ]
+    },
+    {
+      "test_id": "TC02",
+      "name": "Missed departure",
+      "input_summary": "Customer reports they missed the 07:30 Delhi-Goa flight on 5 Feb 2027.",
+      "expected": [
+        "Original flight marked missed, not silently replaced",
+        "Later feasible option proposed",
+        "Arrival, airport transfer and hotel check-in revalidated",
+        "Customer approval required before simulated change is committed"
+      ]
+    },
+    {
+      "test_id": "TC03",
+      "name": "Flight cancellation impacts dependencies",
+      "input_summary": "Supplier notice cancels FLT_DEL_GOI_001.",
+      "expected": [
+        "Flight identified as unavailable",
+        "Dependent airport transfer and hotel arrival/check-in reviewed",
+        "Alternative transport options compared",
+        "Unrelated activities and return transport preserved"
+      ]
+    },
+    {
+      "test_id": "TC04",
+      "name": "Partial change preserves unaffected items",
+      "input_summary": "Customer accepts replacement flight but rejects hotel change.",
+      "expected": [
+        "Accepted flight change included in proposed version",
+        "Rejected hotel change excluded",
+        "Unaffected bookings remain unchanged",
+        "Combined itinerary revalidated before commit"
+      ]
+    },
+    {
+      "test_id": "TC05",
+      "name": "Supplier terms not found",
+      "input_summary": "Ask whether a pet carrier is allowed when no supplier term covers pets.",
+      "expected": [
+        "Answer states NOT FOUND in supplied terms",
+        "No policy invented",
+        "Relevant source chunks or absence recorded"
+      ]
+    },
+    {
+      "test_id": "TC06",
+      "name": "Approval rejection",
+      "input_summary": "Customer rejects all proposed disruption changes.",
+      "expected": [
+        "Current approved trip remains unchanged",
+        "Rejected proposal retained in history",
+        "No simulated booking change is committed"
+      ]
+    },
+    {
+      "test_id": "TC07",
+      "name": "Provider failure and fallback",
+      "input_summary": "Primary Gemini request times out or returns rate limit.",
+      "expected": [
+        "Retry policy applied within configured limit",
+        "Configured fallback provider/model attempted",
+        "Failure and fallback recorded in execution trace",
+        "No fabricated successful response"
+      ]
+    },
+    {
+      "test_id": "TC08",
+      "name": "Fixed event conflict",
+      "input_summary": "Arrival is after the start of the customer's fixed 17:00 cruise.",
+      "expected": [
+        "Conflict detected",
+        "Cruise is not silently dropped",
+        "Alternative day/slot or explicit infeasibility presented"
+      ]
+    }
+  ]
+}

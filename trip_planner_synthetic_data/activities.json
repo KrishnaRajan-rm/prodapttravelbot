@@ -1,0 +1,128 @@
+{
+  "description": "Synthetic attractions and timed activities.",
+  "records": [
+    {
+      "activity_id": "ACT_GOI_001",
+      "name": "Old Goa Heritage Walk",
+      "city": "Goa",
+      "area": "Old Goa",
+      "duration_minutes": 120,
+      "start_slots": [
+        "09:00",
+        "14:00"
+      ],
+      "price_per_person_inr": 450,
+      "capacity_per_slot": 15,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": [
+        "history",
+        "walking",
+        "culture"
+      ],
+      "mobility_level": "moderate"
+    },
+    {
+      "activity_id": "ACT_GOI_002",
+      "name": "Dona Paula Sunset Cruise",
+      "city": "Goa",
+      "area": "Dona Paula",
+      "duration_minutes": 90,
+      "start_slots": [
+        "17:00"
+      ],
+      "price_per_person_inr": 1200,
+      "capacity_per_slot": 20,
+      "advance_booking_required": true,
+      "fixed_schedule": true,
+      "tags": [
+        "water",
+        "sunset",
+        "relaxation"
+      ],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_GOI_003",
+      "name": "Spice Garden Tour",
+      "city": "Goa",
+      "area": "Ponda",
+      "duration_minutes": 150,
+      "start_slots": [
+        "10:00",
+        "13:30"
+      ],
+      "price_per_person_inr": 850,
+      "capacity_per_slot": 12,
+      "advance_booking_required": true,
+      "fixed_schedule": false,
+      "tags": [
+        "nature",
+        "food",
+        "culture"
+      ],
+      "mobility_level": "moderate"
+    },
+    {
+      "activity_id": "ACT_GOI_004",
+      "name": "Candolim Beach Leisure",
+      "city": "Goa",
+      "area": "Candolim",
+      "duration_minutes": 120,
+      "start_slots": [
+        "08:00",
+        "16:00"
+      ],
+      "price_per_person_inr": 0,
+      "capacity_per_slot": 100,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": [
+        "beach",
+        "relaxation",
+        "easy"
+      ],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_MYS_001",
+      "name": "Mysore Palace Visit",
+      "city": "Mysuru",
+      "area": "Central Mysuru",
+      "duration_minutes": 120,
+      "start_slots": [
+        "10:00",
+        "14:00"
+      ],
+      "price_per_person_inr": 200,
+      "capacity_per_slot": 40,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": [
+        "history",
+        "culture"
+      ],
+      "mobility_level": "moderate"
+    },
+    {
+      "activity_id": "ACT_MYS_002",
+      "name": "Brindavan Gardens Evening Visit",
+      "city": "Mysuru",
+      "area": "Krishnarajasagara",
+      "duration_minutes": 150,
+      "start_slots": [
+        "17:30"
+      ],
+      "price_per_person_inr": 100,
+      "capacity_per_slot": 30,
+      "advance_booking_required": false,
+      "fixed_schedule": true,
+      "tags": [
+        "garden",
+        "evening",
+        "easy"
+      ],
+      "mobility_level": "easy"
+    }
+  ]
+}

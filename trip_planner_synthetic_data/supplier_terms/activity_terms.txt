@@ -1,0 +1,20 @@
+SUPPLIER: Goa Experiences (synthetic activity provider)
+DOCUMENT_ID: TERMS-ACTIVITY-001
+VERSION: 1.0
+EFFECTIVE_DATE: 2026-10-01
+NOTICE: This is fictional content created for a prototype. It is not a real activity-provider policy.
+
+CLAUSE E1 - FIXED-TIME ACTIVITIES
+Activities marked fixed_schedule begin at the listed start time. Late arrival does not extend the scheduled end time.
+
+CLAUSE E2 - CUSTOMER CANCELLATION
+A customer may cancel an activity up to 12 hours before its start time without a fee in this synthetic policy. A later cancellation may be non-refundable.
+
+CLAUSE E3 - PROVIDER CANCELLATION
+If the provider cancels an activity, the customer may choose an available alternative slot or remove the activity from the proposed itinerary. The customer must approve the change.
+
+CLAUSE E4 - ACCESSIBILITY
+The activity listing's mobility_level is an indicative planning label only and is not a guarantee of accessibility.
+
+CLAUSE E5 - NOT COVERED
+These terms do not specify pet access, weather-compensation amounts, or medical suitability.

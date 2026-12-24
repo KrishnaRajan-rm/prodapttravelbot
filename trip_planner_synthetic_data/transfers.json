@@ -1,0 +1,79 @@
+{
+  "description": "Synthetic point-to-point transfer options. Durations are illustrative.",
+  "records": [
+    {
+      "transfer_id": "TRF_GOI_001",
+      "city": "Goa",
+      "from": "GOI Airport",
+      "to": "Palm Courtyard",
+      "duration_minutes": 45,
+      "price_inr": 900,
+      "available_slots": [
+        "10:30",
+        "14:15",
+        "19:30",
+        "20:00"
+      ],
+      "provider": "GoRide (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_GOI_002",
+      "city": "Goa",
+      "from": "GOI Airport",
+      "to": "Coastal Nest",
+      "duration_minutes": 40,
+      "price_inr": 800,
+      "available_slots": [
+        "14:15",
+        "20:00"
+      ],
+      "provider": "GoRide (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_GOI_003",
+      "city": "Goa",
+      "from": "GOI Airport",
+      "to": "Harbour View Stay",
+      "duration_minutes": 35,
+      "price_inr": 750,
+      "available_slots": [
+        "11:00",
+        "14:30",
+        "19:45",
+        "20:15"
+      ],
+      "provider": "GoRide (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_GOI_004",
+      "city": "Goa",
+      "from": "Palm Courtyard",
+      "to": "Dona Paula Jetty",
+      "duration_minutes": 35,
+      "price_inr": 500,
+      "available_slots": [
+        "15:45",
+        "16:00"
+      ],
+      "provider": "GoRide (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_MYS_001",
+      "city": "Mysuru",
+      "from": "Mysuru Railway Station",
+      "to": "Mysore Garden Inn",
+      "duration_minutes": 20,
+      "price_inr": 250,
+      "available_slots": [
+        "11:15",
+        "11:45"
+      ],
+      "provider": "CityCab (Synthetic)",
+      "status": "available"
+    }
+  ]
+}

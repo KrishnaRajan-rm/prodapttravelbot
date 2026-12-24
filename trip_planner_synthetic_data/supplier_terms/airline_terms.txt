@@ -1,0 +1,20 @@
+SUPPLIER: SkyTrail Air (synthetic supplier)
+DOCUMENT_ID: TERMS-AIR-001
+VERSION: 1.0
+EFFECTIVE_DATE: 2026-10-01
+NOTICE: This is fictional content created for a prototype. It is not a real supplier policy.
+
+CLAUSE A1 - MISSED DEPARTURE
+If a passenger does not present at the boarding gate before gate closure, the booking is recorded as a missed departure. Rebooking is subject to seat availability and the fare conditions attached to the ticket.
+
+CLAUSE A2 - CANCELLATION BY SUPPLIER
+If SkyTrail Air cancels a service, the passenger may select an available alternative service offered in the prototype or request a simulated refund. This prototype does not process real refunds.
+
+CLAUSE A3 - VOLUNTARY CHANGE
+A voluntary date or time change is permitted only when the ticket is marked changeable. Any fare difference must be shown before the customer approves the change.
+
+CLAUSE A4 - BAGGAGE
+The synthetic standard allowance is one cabin bag up to 7 kg and one checked bag up to 15 kg per passenger.
+
+CLAUSE A5 - NOT COVERED
+These terms do not specify pet-carrier rules, compensation amounts, or accessibility-assistance procedures.

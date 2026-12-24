@@ -1,0 +1,88 @@
+{
+  "description": "Synthetic accommodation inventory. Check-in/out rules are illustrative.",
+  "records": [
+    {
+      "hotel_id": "HTL_GOI_001",
+      "name": "Palm Courtyard",
+      "city": "Goa",
+      "area": "Candolim",
+      "nightly_rate_inr": 4200,
+      "max_guests_per_room": 2,
+      "rooms_available": 6,
+      "check_in": "14:00",
+      "check_out": "11:00",
+      "late_checkin_until": "23:00",
+      "no_show_cutoff": "23:00",
+      "cancellation_deadline_hours": 24,
+      "changeable": true,
+      "amenities": [
+        "wifi",
+        "pool",
+        "breakfast"
+      ],
+      "rating_synthetic": 4.4
+    },
+    {
+      "hotel_id": "HTL_GOI_002",
+      "name": "Coastal Nest",
+      "city": "Goa",
+      "area": "Calangute",
+      "nightly_rate_inr": 3300,
+      "max_guests_per_room": 2,
+      "rooms_available": 4,
+      "check_in": "13:00",
+      "check_out": "10:00",
+      "late_checkin_until": "22:00",
+      "no_show_cutoff": "22:00",
+      "cancellation_deadline_hours": 12,
+      "changeable": true,
+      "amenities": [
+        "wifi",
+        "breakfast"
+      ],
+      "rating_synthetic": 4.1
+    },
+    {
+      "hotel_id": "HTL_GOI_003",
+      "name": "Harbour View Stay",
+      "city": "Goa",
+      "area": "Panjim",
+      "nightly_rate_inr": 5100,
+      "max_guests_per_room": 3,
+      "rooms_available": 3,
+      "check_in": "14:00",
+      "check_out": "11:00",
+      "late_checkin_until": "23:59",
+      "no_show_cutoff": "23:59",
+      "cancellation_deadline_hours": 48,
+      "changeable": true,
+      "amenities": [
+        "wifi",
+        "parking",
+        "restaurant"
+      ],
+      "rating_synthetic": 4.6
+    },
+    {
+      "hotel_id": "HTL_MYS_001",
+      "name": "Mysore Garden Inn",
+      "city": "Mysuru",
+      "area": "Central Mysuru",
+      "nightly_rate_inr": 2800,
+      "max_guests_per_room": 2,
+      "rooms_available": 7,
+      "check_in": "13:00",
+      "check_out": "11:00",
+      "late_checkin_until": "22:00",
+      "no_show_cutoff": "22:00",
+      "cancellation_deadline_hours": 24,
+      "changeable": true,
+      "amenities": [
+        "wifi",
+        "parking",
+        "breakfast"
+      ],
+      "rating_synthetic": 4.2
+    }
+  ]
+}

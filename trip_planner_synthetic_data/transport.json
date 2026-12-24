@@ -1,0 +1,125 @@
+{
+  "description": "Synthetic transport inventory for local prototype use only.",
+  "records": [
+    {
+      "transport_id": "FLT_DEL_GOI_001",
+      "mode": "flight",
+      "operator": "SkyTrail Air",
+      "service_number": "ST 214",
+      "origin": "DEL",
+      "destination": "GOI",
+      "departure": "2027-02-05T07:30:00+05:30",
+      "arrival": "2027-02-05T10:05:00+05:30",
+      "duration_minutes": 155,
+      "price_inr": 6200,
+      "seats_available": 8,
+      "status": "available",
+      "changeable": true,
+      "cancellable": true,
+      "tags": [
+        "morning",
+        "direct"
+      ]
+    },
+    {
+      "transport_id": "FLT_DEL_GOI_002",
+      "mode": "flight",
+      "operator": "CloudWing",
+      "service_number": "CW 408",
+      "origin": "DEL",
+      "destination": "GOI",
+      "departure": "2027-02-05T11:15:00+05:30",
+      "arrival": "2027-02-05T13:50:00+05:30",
+      "duration_minutes": 155,
+      "price_inr": 7100,
+      "seats_available": 12,
+      "status": "available",
+      "changeable": true,
+      "cancellable": true,
+      "tags": [
+        "late_morning",
+        "direct"
+      ]
+    },
+    {
+      "transport_id": "FLT_DEL_GOI_003",
+      "mode": "flight",
+      "operator": "SkyTrail Air",
+      "service_number": "ST 216",
+      "origin": "DEL",
+      "destination": "GOI",
+      "departure": "2027-02-05T16:40:00+05:30",
+      "arrival": "2027-02-05T19:15:00+05:30",
+      "duration_minutes": 155,
+      "price_inr": 5400,
+      "seats_available": 5,
+      "status": "available",
+      "changeable": true,
+      "cancellable": true,
+      "tags": [
+        "evening",
+        "direct"
+      ]
+    },
+    {
+      "transport_id": "FLT_GOI_DEL_001",
+      "mode": "flight",
+      "operator": "CloudWing",
+      "service_number": "CW 419",
+      "origin": "GOI",
+      "destination": "DEL",
+      "departure": "2027-02-09T18:20:00+05:30",
+      "arrival": "2027-02-09T21:00:00+05:30",
+      "duration_minutes": 160,
+      "price_inr": 6800,
+      "seats_available": 10,
+      "status": "available",
+      "changeable": true,
+      "cancellable": true,
+      "tags": [
+        "evening",
+        "direct"
+      ]
+    },
+    {
+      "transport_id": "TRN_MAS_BLR_001",
+      "mode": "train",
+      "operator": "Southern Rail (Synthetic)",
+      "service_number": "SR 126",
+      "origin": "MAS",
+      "destination": "SBC",
+      "departure": "2027-03-12T06:00:00+05:30",
+      "arrival": "2027-03-12T11:10:00+05:30",
+      "duration_minutes": 310,
+      "price_inr": 950,
+      "seats_available": 24,
+      "status": "available",
+      "changeable": true,
+      "cancellable": true,
+      "tags": [
+        "morning",
+        "day_train"
+      ]
+    },
+    {
+      "transport_id": "BUS_BLR_MYS_001",
+      "mode": "bus",
+      "operator": "Deccan Coach (Synthetic)",
+      "service_number": "DC 52",
+      "origin": "BLR",
+      "destination": "MYS",
+      "departure": "2027-03-14T08:00:00+05:30",
+      "arrival": "2027-03-14T11:30:00+05:30",
+      "duration_minutes": 210,
+      "price_inr": 650,
+      "seats_available": 18,
+      "status": "available",
+      "changeable": true,
+      "cancellable": true,
+      "tags": [
+        "morning",
+        "air_conditioned"
+      ]
+    }
+  ]
+}
