@@ -89,8 +89,36 @@ section[data-testid="stSidebar"] .stMarkdown p {
 }
 section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
   background-color: #22252A !important;
-  border-color: #353940 !important;
-  color: #FFFFFF !important;
+  border: 1px solid #59616B !important;
+}
+section[data-testid="stSidebar"] div[data-baseweb="select"] div,
+section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+section[data-testid="stSidebar"] div[data-baseweb="select"] input {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
+section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
+  fill: #F8FAFC !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stSelectbox"] .react-aria-ComboBox [role="group"] {
+  background-color: #22252A !important;
+  border: 1px solid #59616B !important;
+  border-radius: 8px !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stSelectbox"] input[role="combobox"] {
+  background-color: transparent !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
+section[data-testid="stSidebar"] div[data-testid="stSelectbox"] button[aria-haspopup="listbox"] {
+  background-color: #2B3036 !important;
+  border-left: 1px solid #59616B !important;
+  color: #F8FAFC !important;
+}
+section[data-testid="stSidebar"] .stMarkdown code {
+  background-color: #30363D !important;
+  border: 1px solid #454D56 !important;
+  color: #F8FAFC !important;
 }
 section[data-testid="stSidebar"] button {
   background-color: #23272B !important;
