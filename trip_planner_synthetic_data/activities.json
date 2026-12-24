@@ -7,19 +7,12 @@
       "city": "Goa",
       "area": "Old Goa",
       "duration_minutes": 120,
-      "start_slots": [
-        "09:00",
-        "14:00"
-      ],
+      "start_slots": ["09:00", "14:00"],
       "price_per_person_inr": 450,
       "capacity_per_slot": 15,
       "advance_booking_required": false,
       "fixed_schedule": false,
-      "tags": [
-        "history",
-        "walking",
-        "culture"
-      ],
+      "tags": ["history", "walking", "culture"],
       "mobility_level": "moderate"
     },
     {
@@ -28,18 +21,12 @@
       "city": "Goa",
       "area": "Dona Paula",
       "duration_minutes": 90,
-      "start_slots": [
-        "17:00"
-      ],
+      "start_slots": ["17:00"],
       "price_per_person_inr": 1200,
       "capacity_per_slot": 20,
       "advance_booking_required": true,
       "fixed_schedule": true,
-      "tags": [
-        "water",
-        "sunset",
-        "relaxation"
-      ],
+      "tags": ["water", "sunset", "relaxation"],
       "mobility_level": "easy"
     },
     {
@@ -48,19 +35,12 @@
       "city": "Goa",
       "area": "Ponda",
       "duration_minutes": 150,
-      "start_slots": [
-        "10:00",
-        "13:30"
-      ],
+      "start_slots": ["10:00", "13:30"],
       "price_per_person_inr": 850,
       "capacity_per_slot": 12,
       "advance_booking_required": true,
       "fixed_schedule": false,
-      "tags": [
-        "nature",
-        "food",
-        "culture"
-      ],
+      "tags": ["nature", "food", "culture"],
       "mobility_level": "moderate"
     },
     {
@@ -69,20 +49,41 @@
       "city": "Goa",
       "area": "Candolim",
       "duration_minutes": 120,
-      "start_slots": [
-        "08:00",
-        "16:00"
-      ],
+      "start_slots": ["08:00", "16:00"],
       "price_per_person_inr": 0,
       "capacity_per_slot": 100,
       "advance_booking_required": false,
       "fixed_schedule": false,
-      "tags": [
-        "beach",
-        "relaxation",
-        "easy"
-      ],
+      "tags": ["beach", "relaxation", "easy"],
       "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_GOI_005",
+      "name": "Fontainhas Latin Quarter Food Trail",
+      "city": "Goa",
+      "area": "Panjim",
+      "duration_minutes": 120,
+      "start_slots": ["10:30", "16:30"],
+      "price_per_person_inr": 950,
+      "capacity_per_slot": 10,
+      "advance_booking_required": true,
+      "fixed_schedule": false,
+      "tags": ["food", "culture", "walking"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_GOI_006",
+      "name": "Dudhsagar Jeep & Waterfall Excursion",
+      "city": "Goa",
+      "area": "Mollem",
+      "duration_minutes": 240,
+      "start_slots": ["07:30"],
+      "price_per_person_inr": 1800,
+      "capacity_per_slot": 12,
+      "advance_booking_required": true,
+      "fixed_schedule": true,
+      "tags": ["adventure", "nature"],
+      "mobility_level": "challenging"
     },
     {
       "activity_id": "ACT_MYS_001",
@@ -90,18 +91,12 @@
       "city": "Mysuru",
       "area": "Central Mysuru",
       "duration_minutes": 120,
-      "start_slots": [
-        "10:00",
-        "14:00"
-      ],
+      "start_slots": ["10:00", "14:00"],
       "price_per_person_inr": 200,
       "capacity_per_slot": 40,
       "advance_booking_required": false,
       "fixed_schedule": false,
-      "tags": [
-        "history",
-        "culture"
-      ],
+      "tags": ["history", "culture"],
       "mobility_level": "moderate"
     },
     {
@@ -110,18 +105,194 @@
       "city": "Mysuru",
       "area": "Krishnarajasagara",
       "duration_minutes": 150,
-      "start_slots": [
-        "17:30"
-      ],
+      "start_slots": ["17:30"],
       "price_per_person_inr": 100,
       "capacity_per_slot": 30,
       "advance_booking_required": false,
       "fixed_schedule": true,
-      "tags": [
-        "garden",
-        "evening",
-        "easy"
-      ],
+      "tags": ["garden", "evening", "easy"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_HYD_001",
+      "name": "Charminar & Laad Bazaar Walk",
+      "city": "Hyderabad",
+      "area": "Old City",
+      "duration_minutes": 120,
+      "start_slots": ["09:00", "15:30"],
+      "price_per_person_inr": 350,
+      "capacity_per_slot": 20,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["history", "culture", "charminar", "food"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_HYD_002",
+      "name": "Golconda Fort & Light Show",
+      "city": "Hyderabad",
+      "area": "Golconda",
+      "duration_minutes": 150,
+      "start_slots": ["16:30"],
+      "price_per_person_inr": 500,
+      "capacity_per_slot": 30,
+      "advance_booking_required": true,
+      "fixed_schedule": true,
+      "tags": ["history", "culture", "evening"],
+      "mobility_level": "moderate"
+    },
+    {
+      "activity_id": "ACT_HYD_003",
+      "name": "Chowmahalla Palace Courtyard Visit",
+      "city": "Hyderabad",
+      "area": "Old City",
+      "duration_minutes": 90,
+      "start_slots": ["10:30", "14:30"],
+      "price_per_person_inr": 250,
+      "capacity_per_slot": 25,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["history", "culture", "relaxed"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_HYD_004",
+      "name": "Hussain Sagar Sunset Boat Ride",
+      "city": "Hyderabad",
+      "area": "Necklace Road",
+      "duration_minutes": 60,
+      "start_slots": ["17:15"],
+      "price_per_person_inr": 300,
+      "capacity_per_slot": 24,
+      "advance_booking_required": false,
+      "fixed_schedule": true,
+      "tags": ["relaxation", "sunset", "water"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_HYD_005",
+      "name": "Old City Irani Chai & Biryani Tasting",
+      "city": "Hyderabad",
+      "area": "Old City",
+      "duration_minutes": 90,
+      "start_slots": ["13:00", "19:30"],
+      "price_per_person_inr": 650,
+      "capacity_per_slot": 12,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["food", "culture", "relaxation"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_JAI_001",
+      "name": "Amber Fort Morning Tour",
+      "city": "Jaipur",
+      "area": "Amer",
+      "duration_minutes": 150,
+      "start_slots": ["09:00", "14:00"],
+      "price_per_person_inr": 600,
+      "capacity_per_slot": 20,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["history", "culture"],
+      "mobility_level": "moderate"
+    },
+    {
+      "activity_id": "ACT_JAI_002",
+      "name": "City Palace & Jantar Mantar Walk",
+      "city": "Jaipur",
+      "area": "Old Jaipur",
+      "duration_minutes": 120,
+      "start_slots": ["11:00", "15:00"],
+      "price_per_person_inr": 500,
+      "capacity_per_slot": 25,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["history", "culture"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_COK_001",
+      "name": "Fort Kochi Fishing Nets Sunset Walk",
+      "city": "Kochi",
+      "area": "Fort Kochi",
+      "duration_minutes": 90,
+      "start_slots": ["17:00"],
+      "price_per_person_inr": 0,
+      "capacity_per_slot": 50,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["beach", "culture", "relaxation", "sunset"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_COK_002",
+      "name": "Kathakali Cultural Evening Show",
+      "city": "Kochi",
+      "area": "Fort Kochi",
+      "duration_minutes": 90,
+      "start_slots": ["18:30"],
+      "price_per_person_inr": 700,
+      "capacity_per_slot": 30,
+      "advance_booking_required": true,
+      "fixed_schedule": true,
+      "tags": ["culture", "evening"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_BLR_001",
+      "name": "Cubbon Park Morning Walk",
+      "city": "Bengaluru",
+      "area": "Central Bengaluru",
+      "duration_minutes": 90,
+      "start_slots": ["07:30", "16:30"],
+      "price_per_person_inr": 0,
+      "capacity_per_slot": 60,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["nature", "relaxation"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_BOM_001",
+      "name": "Marine Drive Evening Promenade",
+      "city": "Mumbai",
+      "area": "South Mumbai",
+      "duration_minutes": 90,
+      "start_slots": ["17:30"],
+      "price_per_person_inr": 0,
+      "capacity_per_slot": 80,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["relaxation", "sunset"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_DEL_001",
+      "name": "Humayun's Tomb Heritage Visit",
+      "city": "Delhi",
+      "area": "Nizamuddin",
+      "duration_minutes": 120,
+      "start_slots": ["09:30", "15:00"],
+      "price_per_person_inr": 400,
+      "capacity_per_slot": 30,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["history", "culture"],
+      "mobility_level": "easy"
+    },
+    {
+      "activity_id": "ACT_MAA_001",
+      "name": "Kapaleeshwarar Temple & Mylapore Walk",
+      "city": "Chennai",
+      "area": "Mylapore",
+      "duration_minutes": 90,
+      "start_slots": ["08:00", "16:30"],
+      "price_per_person_inr": 250,
+      "capacity_per_slot": 20,
+      "advance_booking_required": false,
+      "fixed_schedule": false,
+      "tags": ["culture", "history"],
       "mobility_level": "easy"
     }
   ]

@@ -8,12 +8,7 @@
       "to": "Palm Courtyard",
       "duration_minutes": 45,
       "price_inr": 900,
-      "available_slots": [
-        "10:30",
-        "14:15",
-        "19:30",
-        "20:00"
-      ],
+      "available_slots": ["10:30", "14:15", "19:30", "20:00"],
       "provider": "GoRide (Synthetic)",
       "status": "available"
     },
@@ -24,10 +19,7 @@
       "to": "Coastal Nest",
       "duration_minutes": 40,
       "price_inr": 800,
-      "available_slots": [
-        "14:15",
-        "20:00"
-      ],
+      "available_slots": ["14:15", "20:00"],
       "provider": "GoRide (Synthetic)",
       "status": "available"
     },
@@ -38,12 +30,7 @@
       "to": "Harbour View Stay",
       "duration_minutes": 35,
       "price_inr": 750,
-      "available_slots": [
-        "11:00",
-        "14:30",
-        "19:45",
-        "20:15"
-      ],
+      "available_slots": ["11:00", "14:30", "19:45", "20:15", "23:10"],
       "provider": "GoRide (Synthetic)",
       "status": "available"
     },
@@ -54,10 +41,29 @@
       "to": "Dona Paula Jetty",
       "duration_minutes": 35,
       "price_inr": 500,
-      "available_slots": [
-        "15:45",
-        "16:00"
-      ],
+      "available_slots": ["15:45", "16:00"],
+      "provider": "GoRide (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_GOI_005",
+      "city": "Goa",
+      "from": "GOI Airport",
+      "to": "Palm Courtyard",
+      "duration_minutes": 40,
+      "price_inr": 650,
+      "available_slots": ["10:15", "14:00"],
+      "provider": "Konkan Shuttle (Synthetic)",
+      "status": "unavailable"
+    },
+    {
+      "transfer_id": "TRF_GOI_006",
+      "city": "Goa",
+      "from": "Palm Courtyard",
+      "to": "Old Goa",
+      "duration_minutes": 35,
+      "price_inr": 550,
+      "available_slots": ["08:15", "13:15"],
       "provider": "GoRide (Synthetic)",
       "status": "available"
     },
@@ -68,11 +74,74 @@
       "to": "Mysore Garden Inn",
       "duration_minutes": 20,
       "price_inr": 250,
-      "available_slots": [
-        "11:15",
-        "11:45"
-      ],
+      "available_slots": ["11:15", "11:45"],
       "provider": "CityCab (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_HYD_001",
+      "city": "Hyderabad",
+      "from": "HYD Airport",
+      "to": "Deccan Courtyard",
+      "duration_minutes": 45,
+      "price_inr": 850,
+      "available_slots": ["19:00", "21:15"],
+      "provider": "DeccanCab (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_HYD_002",
+      "city": "Hyderabad",
+      "from": "HYD Airport",
+      "to": "Charminar Heritage Stay",
+      "duration_minutes": 40,
+      "price_inr": 750,
+      "available_slots": ["19:00", "21:15"],
+      "provider": "DeccanCab (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_HYD_003",
+      "city": "Hyderabad",
+      "from": "Hyderabad Railway Station",
+      "to": "Deccan Courtyard",
+      "duration_minutes": 25,
+      "price_inr": 350,
+      "available_slots": ["07:00", "07:30"],
+      "provider": "DeccanCab (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_HYD_004",
+      "city": "Hyderabad",
+      "from": "Deccan Courtyard",
+      "to": "Charminar",
+      "duration_minutes": 30,
+      "price_inr": 400,
+      "available_slots": ["08:30", "14:45"],
+      "provider": "DeccanCab (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_JAI_001",
+      "city": "Jaipur",
+      "from": "JAI Airport",
+      "to": "Amber Haveli Stay",
+      "duration_minutes": 35,
+      "price_inr": 500,
+      "available_slots": ["08:30", "11:15"],
+      "provider": "PinkCab (Synthetic)",
+      "status": "available"
+    },
+    {
+      "transfer_id": "TRF_COK_001",
+      "city": "Kochi",
+      "from": "COK Airport",
+      "to": "Fort Kochi Retreat",
+      "duration_minutes": 60,
+      "price_inr": 1100,
+      "available_slots": ["10:45", "14:00"],
+      "provider": "MalabarCab (Synthetic)",
       "status": "available"
     }
   ]
