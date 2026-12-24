@@ -6,7 +6,17 @@
 
 ## 1. Quick Start
 
-### Install Dependencies
+### Portable One-Command Setup (Recommended for a New Laptop)
+Runs all preprocessing sequentially (`.env` creation, dependency check, synthetic data validation, SQLite DB initialization, RAG clause ingestion, 10-question retrieval benchmark, React build, and automated tests) and launches the unified app at `http://127.0.0.1:8000`:
+```powershell
+python setup_and_run.py --install --launch
+```
+Or run preprocessing only without launching:
+```powershell
+python setup_and_run.py
+```
+
+### Manual Setup (Optional)
 ```powershell
 pip install -r requirements.txt
 ```

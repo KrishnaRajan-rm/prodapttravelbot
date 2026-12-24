@@ -52,14 +52,20 @@ export default function SupplierTermsView() {
 
       <div className="card">
         <div className="card-title"><BookOpen size={16} /> Ask Supplier Policy</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
           {SAMPLE_QUESTIONS.map((q) => (
-            <button key={q} type="button" className="btn" onClick={() => setQuestion(q)}>
+            <button
+              key={q}
+              type="button"
+              className={`btn ${question === q ? 'btn-primary' : ''}`}
+              style={{ whiteSpace: 'normal', textAlign: 'left', fontSize: 12.5, padding: '7px 12px' }}
+              onClick={() => setQuestion(q)}
+            >
               {q}
             </button>
           ))}
         </div>
-        <form onSubmit={handleAsk} style={{ display: 'grid', gridTemplateColumns: '1fr 160px 150px', gap: 10 }}>
+        <form onSubmit={handleAsk} style={{ display: 'grid', gridTemplateColumns: '1fr 165px 140px', gap: 12 }}>
           <input className="input" value={question} onChange={(e) => setQuestion(e.target.value)} />
           <select className="select" value={method} onChange={(e) => setMethod(e.target.value)}>
             <option value="hybrid">Hybrid (RRF)</option>
@@ -72,21 +78,21 @@ export default function SupplierTermsView() {
         </form>
 
         {qa && (
-          <div style={{ marginTop: 16 }}>
+          <div style={{ marginTop: 18 }}>
             <div className={`alert ${qa.answer === 'NOT FOUND' ? 'alert-warn' : 'alert-ok'}`}>
               <div style={{ fontWeight: 700, marginBottom: 4 }}>
                 {qa.answer === 'NOT FOUND' ? 'NOT FOUND in supplied synthetic terms' : 'Grounded Answer'}
               </div>
               <div>{qa.answer}</div>
               {qa.citations?.length > 0 && (
-                <div className="mono" style={{ marginTop: 6, fontSize: 12 }}>
+                <div className="mono" style={{ marginTop: 8, fontSize: 12 }}>
                   Citations: {qa.citations.join(', ')}
                 </div>
               )}
             </div>
 
             {qa.groundedness && (
-              <div className="card" style={{ backgroundColor: 'var(--bg-canvas)', marginBottom: 12 }}>
+              <div className="card" style={{ backgroundColor: 'var(--bg-canvas)', marginBottom: 14, padding: '16px 18px' }}>
                 <div className="card-title"><ShieldCheck size={15} /> RAG Groundedness Validation</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                   <span className={`badge ${qa.groundedness.grounded ? 'badge-ok' : 'badge-err'}`}>
@@ -109,30 +115,32 @@ export default function SupplierTermsView() {
             )}
 
             <div className="field-label">Retrieved Evidence Chunks</div>
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Clause</th>
-                  <th>Score</th>
-                  <th>Text</th>
-                </tr>
-              </thead>
-              <tbody>
-                {qa.retrieved_chunks.map((c) => (
-                  <tr key={c.chunk_id}>
-                    <td className="mono">{c.document_id} / {c.clause_id}</td>
-                    <td className="mono">{c.score}</td>
-                    <td>{c.text}</td>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th style={{ width: 170 }}>Clause</th>
+                    <th style={{ width: 90 }}>Score</th>
+                    <th>Text</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {qa.retrieved_chunks.map((c) => (
+                    <tr key={c.chunk_id}>
+                      <td className="mono">{c.document_id} / {c.clause_id}</td>
+                      <td className="mono">{c.score}</td>
+                      <td>{c.text}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </div>
 
       <div className="card">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <div className="card-title" style={{ margin: 0 }}><BarChart3 size={16} /> Retrieval Method Comparison (10-Question Suite)</div>
           <button type="button" className="btn btn-primary" onClick={handleBench} disabled={loadingBench}>
             {loadingBench ? 'Running Benchmark...' : 'Run 10-Question Benchmark'}
@@ -142,30 +150,32 @@ export default function SupplierTermsView() {
         {bench && (
           <>
             <div className="alert alert-ok">{bench.justification}</div>
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>Hit@3 (%)</th>
-                  <th>Answer Accuracy (%)</th>
-                  <th>Total Latency</th>
-                  <th>Avg Latency</th>
-                  <th>Tokens Used</th>
-                </tr>
-              </thead>
-              <tbody>
-                {bench.results.map((r) => (
-                  <tr key={r.method}>
-                    <td className="mono" style={{ fontWeight: 600 }}>{r.method}</td>
-                    <td className="mono">{r.retrieval_hit_at_3_pct}%</td>
-                    <td className="mono">{r.answer_accuracy_pct}%</td>
-                    <td className="mono">{r.total_latency_ms} ms</td>
-                    <td className="mono">{r.avg_latency_ms} ms</td>
-                    <td className="mono">{String(r.tokens_used)}</td>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Hit@3 (%)</th>
+                    <th>Answer Accuracy (%)</th>
+                    <th>Total Latency</th>
+                    <th>Avg Latency</th>
+                    <th>Tokens Used</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {bench.results.map((r) => (
+                    <tr key={r.method}>
+                      <td className="mono" style={{ fontWeight: 600 }}>{r.method}</td>
+                      <td className="mono">{r.retrieval_hit_at_3_pct}%</td>
+                      <td className="mono">{r.answer_accuracy_pct}%</td>
+                      <td className="mono">{r.total_latency_ms} ms</td>
+                      <td className="mono">{r.avg_latency_ms} ms</td>
+                      <td className="mono">{String(r.tokens_used)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
       </div>

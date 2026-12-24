@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -213,3 +214,8 @@ def rag_benchmark() -> dict[str, Any]:
 def list_traces(trip_id: str | None = None) -> dict[str, Any]:
     repo, _, _ = _deps()
     return {"traces": repo.get_traces(trip_id=trip_id)}
+
+
+_DIST_DIR = ROOT / "frontend" / "dist"
+if _DIST_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(_DIST_DIR), html=True), name="frontend")

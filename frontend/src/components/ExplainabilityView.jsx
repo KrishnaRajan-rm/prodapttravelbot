@@ -86,46 +86,48 @@ export default function ExplainabilityView({ tripData }) {
 
           <div className="card">
             <div className="card-title">Booking-by-Booking Explainability Ledger</div>
-            <table className="table">
-              <thead>
-                <tr>
-                  <th>Booking</th>
-                  <th>Decision Owner</th>
-                  <th>Reasoning &amp; Constraints Checked</th>
-                  <th>Grounding</th>
-                </tr>
-              </thead>
-              <tbody>
-                {explainability.explainability_ledger.map((row) => (
-                  <tr key={row.booking_id}>
-                    <td>
-                      <div className="mono" style={{ fontWeight: 600 }}>{row.booking_id}</div>
-                      <div className="mono" style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{row.source_record_id}</div>
-                    </td>
-                    <td><span className="badge badge-neutral">{row.decision_owner}</span></td>
-                    <td>
-                      <div style={{ fontWeight: 600 }}>{row.why_selected}</div>
-                      <div className="mono" style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 4 }}>
-                        {row.constraints_checked.join(' · ')}
-                      </div>
-                    </td>
-                    <td>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                        <span className={`badge ${row.inventory_grounded ? 'badge-ok' : 'badge-err'}`}>
-                          Inventory: {row.inventory_grounded ? 'OK' : 'NO'}
-                        </span>
-                        <span className={`badge ${row.price_grounded ? 'badge-ok' : 'badge-err'}`}>
-                          Price: {row.price_grounded ? 'OK' : 'NO'}
-                        </span>
-                        <span className={`badge ${row.dependency_valid ? 'badge-ok' : 'badge-err'}`}>
-                          Deps: {row.dependency_valid ? 'OK' : 'NO'}
-                        </span>
-                      </div>
-                    </td>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th style={{ width: 170 }}>Booking</th>
+                    <th style={{ width: 170 }}>Decision Owner</th>
+                    <th>Reasoning &amp; Constraints Checked</th>
+                    <th style={{ width: 140 }}>Grounding</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {explainability.explainability_ledger.map((row) => (
+                    <tr key={row.booking_id}>
+                      <td>
+                        <div className="mono" style={{ fontWeight: 600 }}>{row.booking_id}</div>
+                        <div className="mono" style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>{row.source_record_id}</div>
+                      </td>
+                      <td><span className="badge badge-neutral">{row.decision_owner}</span></td>
+                      <td>
+                        <div style={{ fontWeight: 600 }}>{row.why_selected}</div>
+                        <div className="mono" style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 4 }}>
+                          {row.constraints_checked.join(' · ')}
+                        </div>
+                      </td>
+                      <td>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          <span className={`badge ${row.inventory_grounded ? 'badge-ok' : 'badge-err'}`}>
+                            Inventory: {row.inventory_grounded ? 'OK' : 'NO'}
+                          </span>
+                          <span className={`badge ${row.price_grounded ? 'badge-ok' : 'badge-err'}`}>
+                            Price: {row.price_grounded ? 'OK' : 'NO'}
+                          </span>
+                          <span className={`badge ${row.dependency_valid ? 'badge-ok' : 'badge-err'}`}>
+                            Deps: {row.dependency_valid ? 'OK' : 'NO'}
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </>
       )}
@@ -133,24 +135,26 @@ export default function ExplainabilityView({ tripData }) {
       <div className="two-col">
         <div className="card">
           <div className="card-title"><History size={16} /> Trip Versions</div>
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Version</th>
-                <th>Status</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(versions || []).map((v) => (
-                <tr key={v.version_number}>
-                  <td className="mono">v{v.version_number}</td>
-                  <td><span className={`badge ${v.status === 'approved' ? 'badge-ok' : 'badge-warn'}`}>{v.status}</span></td>
-                  <td>{v.notes}</td>
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Version</th>
+                  <th>Status</th>
+                  <th>Notes</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {(versions || []).map((v) => (
+                  <tr key={v.version_number}>
+                    <td className="mono">v{v.version_number}</td>
+                    <td><span className={`badge ${v.status === 'approved' ? 'badge-ok' : 'badge-warn'}`}>{v.status}</span></td>
+                    <td>{v.notes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div className="card">
@@ -175,38 +179,40 @@ export default function ExplainabilityView({ tripData }) {
 
       <div className="card">
         <div className="card-title"><Activity size={16} /> Execution Trace (Steps, Providers, Timing &amp; Tokens)</div>
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Run ID</th>
-              <th>Step</th>
-              <th>Provider / Model</th>
-              <th>Prompt</th>
-              <th>Duration</th>
-              <th>Retries</th>
-              <th>Tokens</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(traces || []).map((t) => (
-              <tr key={t.trace_id}>
-                <td className="mono" style={{ fontSize: 11.5 }}>{t.run_id}</td>
-                <td className="mono">{t.workflow_name}/{t.step_name}</td>
-                <td className="mono" style={{ fontSize: 12 }}>{t.provider} / {t.model}</td>
-                <td className="mono">{t.prompt_version}</td>
-                <td className="mono">{t.duration_ms} ms</td>
-                <td className="mono">{t.retry_count}</td>
-                <td className="mono">{t.total_tokens ?? 'unavailable'}</td>
-                <td>
-                  <span className={`badge ${t.status === 'success' ? 'badge-ok' : 'badge-warn'}`}>
-                    {t.status}
-                  </span>
-                </td>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Step</th>
+                <th>Provider / Model</th>
+                <th>Prompt</th>
+                <th>Duration</th>
+                <th>Retries</th>
+                <th>Tokens</th>
+                <th>Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {(traces || []).map((t) => (
+                <tr key={t.trace_id}>
+                  <td className="mono" style={{ fontSize: 11.5 }}>{t.run_id}</td>
+                  <td className="mono">{t.workflow_name}/{t.step_name}</td>
+                  <td className="mono" style={{ fontSize: 12 }}>{t.provider} / {t.model}</td>
+                  <td className="mono">{t.prompt_version}</td>
+                  <td className="mono">{t.duration_ms} ms</td>
+                  <td className="mono">{t.retry_count}</td>
+                  <td className="mono">{t.total_tokens ?? 'unavailable'}</td>
+                  <td>
+                    <span className={`badge ${t.status === 'success' ? 'badge-ok' : 'badge-warn'}`}>
+                      {t.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {summaryText && (
