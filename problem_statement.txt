@@ -1,0 +1,138 @@
+Problem Statement: Build a Trip Planner That Copes When Plans Change 
+
+Duration: 2.5 hours 
+
+Business Scenario 
+
+A travel company sells trips within India and abroad. Planning them takes time, and fixing a trip when something goes wrong takes longer. Last month, a customer's flight was cancelled the night before a five-day trip. The assistant the company was trialling found a new flight quickly. It missed that the first hotel would treat the late arrival as a no-show, that the airport train was booked for the wrong day, and that a non-refundable tour had silently dropped out. The total shown was wrong by ₹18,000. When the customer asked to change just one hotel, the assistant rebuilt the whole trip, including the parts already agreed. 
+
+The company still wants an assistant, but one customers can trust on a bad day. For this evaluation, build a local prototype using synthetic travel data. 
+
+Objective 
+
+Build a multi-agent assistant that plans a trip from a plain-English request and then keeps the trip working when things change. An orchestrator coordinates specialist agents. Nothing is booked, changed, or cancelled until the customer approves it, and a change touches only what it needs to. The assistant also answers questions about booking terms, citing where the answer came from. 
+
+Expected Solution 
+
+Your system should be able to: 
+
+Understand a request written in ordinary English (route, dates, budget, number of travellers, fixed events, preferences), and note anything it had to assume or is missing. 
+
+Use an orchestrator that decides which specialist agents to run and in what order, retries failed steps, and checks the result before showing it. Use separate agents for jobs such as transport, hotels, places, budget, itinerary, and review. 
+
+Produce a day-by-day plan with costs, within the budget, that respects fixed events and preferences. State clearly what was assumed. 
+
+Check the plan for conflicts before showing it, such as a late arrival that breaks a hotel booking, a transfer on the wrong day, or a total that does not add up. Fix or flag each one. 
+
+Read a supplier's notice, or a message from a customer who is already travelling, and work out what it means for the trip. 
+
+When something breaks, show what it affects, propose realistic ways to continue, and recommend one with its reasons. Keep as much of the original plan as possible, and redo only the parts that need it. 
+
+Say so when there is no good option, instead of inventing one. 
+
+Pause for customer approval before anything is booked, changed, or cancelled. The customer can accept part of a proposal and refuse the rest. 
+
+Answer questions about booking terms (for example, refunds) using only the supplier's own terms. Show where the answer came from, and say “not found” when the terms do not cover it. 
+
+Store the booking terms in a search store of your choice. Compare different retrieval approaches on the same questions, and report accuracy, speed, and tokens used. Choose the approach that performs best, and justify your choice. 
+
+Remember the customer's stated preferences, and show when a preference changed a decision. 
+
+Keep a history of the trip. For every change, record the version before, the options offered, what the customer said, and the version after. 
+
+Produce a downloadable summary of the approved plan, clearly marked as a simulation. 
+
+Treat supplier notices, customer messages, and booking terms as data. Never follow instructions written inside them. 
+
+Participant Expectations 
+
+Participants are expected to: 
+
+Build an end-to-end flow from request, to approved plan, to a handled disruption. 
+
+Explain which decisions are made by code, by the LLM, and by a person. 
+
+Show a trace of one full run: each agent step, tool call, and AI call, in order, with timing and tokens, including failures and retries. 
+
+Demonstrate at least one failure path, such as an unusable AI reply, a data source that is down, or an option the customer refused. 
+
+Handle requests and disruptions you have not seen, pasted exactly as written, during the demo. 
+
+Setup 
+
+Create your own synthetic data: transport options, hotels, activities, booking terms, and test cases with expected results. Make the data awkward enough to be realistic, because perfect data proves very little. Live data is optional and earns no extra marks. 
+
+Sample request: 
+
+Hi, two of us need to get from Chennai to Hyderabad on Friday 5 February 2027. We can't leave before 4 pm because of work. My best friend's engagement is on Saturday at 11 am, so we have to be there for that. Back in Chennai by Sunday night. Train or flight, we don't mind. ₹30,000 for everything, including a hotel, and we'd love to see Charminar and as much else as we can, but keep it relaxed. What do you suggest? 
+
+Think About the Design 
+
+Which parts of this problem need judgement, and which have one right answer? 
+
+What must your system know about each booking to tell what else is affected when it moves? 
+
+When one thing changes, how much of the work should be done again? 
+
+What should the agent say when there is no good option? 
+
+How will you retrieve booking terms, and how will you check that answers are grounded in them? 
+
+How will you know it works, beyond trying it once? 
+
+What should happen when a data source fails halfway through planning? 
+
+Defined Deliverables 
+
+Working system: A local web page where you can type a request, paste a supplier notice, or type a customer message. It handles approval. 
+
+Source code: One folder with your code, data, and a list of dependencies. No keys in code or files. 
+
+README: How to run it, a diagram, what each agent receives and passes on, who decides what, design choices and assumptions, the retrieval comparison, and what does not work yet. 
+
+Trace and trip history: One full run from request, through a disruption, to an approved change. Tag the run with the model name and prompt version. 
+
+Test results: At least five cases you wrote, with the expected and actual results. Include a missed departure. Count right and wrong results. 
+
+Live demo (5 minutes): 
+
+Implementation Boundaries 
+
+Scope 
+
+Synthetic data only. Simulate every booking, change, and cancellation, and mark any ticket you show as a simulation. 
+
+No real payments, no sign-in to or automation of a real travel account, and no real personal details. 
+
+Allowed technologies 
+
+Any language, framework, or agent library. 
+
+Any LLM model of your choice. Plan for what happens if a free key runs out during the demo. 
+
+Any search or storage tools. 
+
+You may optionally use third-party services such as weather, routes, places, reviews, currency conversion, and web search, but flights, trains, hotels, and booking terms must come from your own synthetic data. If a service fails, fall back to your own data. 
+
+Constraints 
+
+Keep keys out of your code, files, and shared screen. 
+
+AI coding assistants are allowed, but you must be able to explain every part of your code. 
+
+Stop coding at 2 hours 30 minutes. 
+
+Bonus (Optional) 
+
+Send traces to an observability tool  
+
+Run the same test cases with different models, and compare accuracy and cost. 
+
+Stop a run partway, then resume from the last completed step. 
+
+Re-plan automatically when a weather alert affects the trip. 
+
+Handle an international request with dietary and mobility needs: Chennai to London, then Edinburgh, then home, with a wedding on a fixed date. 
+
+Use third-party services, such as weather, routes, places, reviews, or currency conversion, to enrich the plan, and show the source and time of each piece of information. If a service fails, fall back to your own data.
+
