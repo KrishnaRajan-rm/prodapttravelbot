@@ -1,0 +1,142 @@
+========================================================================
+WAYFINDER DESK - TRIP PLANNER PROTOTYPE
+STEP-BY-STEP SETUP AND RUN PROCEDURE (WINDOWS)
+========================================================================
+
+IMPORTANT - 64-BIT REQUIRED:
+This project uses NumPy and scikit-learn, which need a supported 64-bit
+Python installation on Windows. A virtual environment does NOT convert
+32-bit Python to 64-bit. If Windows itself is 32-bit, use a 64-bit Windows
+computer. If Windows is 64-bit but Python reports 32 bits, install 64-bit
+Python 3.12 and use it to create the virtual environment below.
+
+Do not double-click Python files. Type the commands below in PowerShell.
+
+------------------------------------------------------------------------
+STEP 1: OPEN PROJECT FOLDER IN TERMINAL
+------------------------------------------------------------------------
+Open PowerShell in the extracted project folder. One way: in File Explorer,
+open the folder, click the address bar, type `powershell`, and press Enter.
+Alternatively, replace the example path with the folder where you extracted
+the project:
+
+  cd "C:\path\to\prodapttravelbot"
+
+Check Windows and Python architecture:
+
+  [Environment]::Is64BitOperatingSystem
+  python --version
+  python -c "import struct; print(str(struct.calcsize('P') * 8) + '-bit Python')"
+
+The first command must print `True` and the last must print `64-bit Python`.
+If `python` is not recognized or shows 32-bit, install Python 3.12 64-bit
+from https://www.python.org/downloads/windows/ (select the 64-bit installer,
+enable "Add python.exe to PATH"), close PowerShell, open it again, and repeat
+these checks. Do not continue until Python reports 64-bit.
+
+------------------------------------------------------------------------
+STEP 2: CREATE A CLEAN VIRTUAL ENVIRONMENT
+------------------------------------------------------------------------
+Windows PowerShell (run from the project folder):
+  python -m venv .venv
+
+Use the virtual environment's Python directly in all following steps. This
+avoids PowerShell activation-policy issues and ensures pip uses the right
+64-bit Python.
+
+------------------------------------------------------------------------
+STEP 3: INSTALL PYTHON DEPENDENCIES
+------------------------------------------------------------------------
+  .\.venv\Scripts\python.exe -m pip install --upgrade pip
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+------------------------------------------------------------------------
+STEP 4: CONFIGURE ENVIRONMENT VARIABLES (.env)
+------------------------------------------------------------------------
+The setup script creates `.env` from `.env.example` automatically if needed.
+You can also create it manually (skip if `.env` already exists):
+
+  Copy-Item .env.example .env
+
+(Optional) Open `.env` and add `GEMINI_API_KEY` or `OPENROUTER_API_KEY`.
+If you leave the keys blank, the app automatically runs in deterministic
+mode without failing.
+
+------------------------------------------------------------------------
+STEP 5: RUN PREPROCESSING ONE BY ONE (DATA + DB + RAG + TESTS)
+------------------------------------------------------------------------
+The easiest way is to let the setup script run validation, database/RAG
+preprocessing, frontend build (if Node.js is installed), and tests:
+
+  .\.venv\Scripts\python.exe setup_and_run.py --install --launch --ui streamlit
+
+This installs Python dependencies into the virtual environment, runs checks,
+then launches the simplest Python-only UI. Wait for the Streamlit URL to appear
+in the terminal and open it in your browser (normally http://127.0.0.1:8501).
+Keep that terminal open while using the app. Press Ctrl+C there to stop it.
+
+If you prefer to verify each step manually before starting the UI, run:
+
+1) Validate synthetic travel data (flights, trains, buses, hotels,
+   activities, transfers, supplier terms, test cases):
+   .\.venv\Scripts\python.exe trip_planner_synthetic_data\validate_data.py
+
+2) Initialize SQLite database and ingest supplier terms into RAG store:
+   .\.venv\Scripts\python.exe -c "from config.settings import get_settings; from database.repository import TripRepository; from rag.ingestion import ingest_supplier_terms; s = get_settings(); r = TripRepository(s.db_path); chunks = ingest_supplier_terms(r, s.data_dir); print('Ingested clauses:', len(chunks))"
+
+3) Run the 10-question RAG retrieval benchmark (BM25 vs Vector vs Hybrid):
+   .\.venv\Scripts\python.exe -c "import json; from pathlib import Path; from database.repository import TripRepository; from rag.benchmark import run_retrieval_benchmark; r = TripRepository(); b = run_retrieval_benchmark(r, use_llm=False); Path('generated/retrieval_benchmark.json').write_text(json.dumps(b, indent=2), encoding='utf-8'); print('Recommended retriever:', b['recommended_method'])"
+
+4) Run all automated acceptance & groundedness tests (should pass 15/15):
+   .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+(Optional) Run full CLI end-to-end demo to generate a sample trace & summary:
+   .\.venv\Scripts\python.exe scripts\run_demo.py
+
+------------------------------------------------------------------------
+STEP 6: LAUNCH THE APPLICATION (CHOOSE OPTION A OR OPTION B)
+------------------------------------------------------------------------
+
+OPTION A - STREAMLIT UI (Easiest, Python-only, no Node.js needed):
+  .\.venv\Scripts\python.exe -m streamlit run app.py
+
+Then open in browser:
+  http://localhost:8501
+
+
+OPTION B - REACT + FASTAPI UI:
+  B1) Install Node.js 18+ 64-bit, then from the project folder run:
+      cd frontend
+      npm install
+      npm run build
+      cd ..
+      .\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+      Open: http://127.0.0.1:8000
+
+  B2) To run React in development mode (requires Node.js 18+):
+      Terminal 1 (Backend):
+        .\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+      Terminal 2 (Frontend):
+        cd frontend
+        npm install
+        npm run dev
+      Open: http://localhost:5173
+
+------------------------------------------------------------------------
+QUICK CHECKLIST AFTER OPENING THE UI
+------------------------------------------------------------------------
+1. Create Trip: Pick a preset (e.g. Delhi -> Goa or Chennai -> Hyderabad)
+   and click Generate Proposed Itinerary (v1).
+2. Itinerary & Budget: Review deterministic INR totals, validation gate,
+   assumptions, and either Approve & Lock Trip OR request a targeted change
+   (e.g. "Change just the hotel to Palm Courtyard").
+3. Disruptions & Replan: Submit a cancellation / missed departure / hotel
+   change, review affected vs preserved bookings, accept/reject individual
+   changes, and verify invalid partial sets are blocked.
+4. Supplier Terms Q&A: Ask a policy question, inspect citations or
+   NOT FOUND + RAG Groundedness Validation, and run the 10-question
+   retrieval benchmark.
+5. Explainability & Trace: Inspect the Groundedness Score, 6 verification
+   gates, Booking Explainability Ledger, Execution Trace, and download
+   the summary marked "SIMULATION - NOT A REAL BOOKING".
+========================================================================

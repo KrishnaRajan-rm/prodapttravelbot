@@ -123,8 +123,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Portable preprocessing and launch script for Trip Planner.")
     parser.add_argument("--install", action="store_true", help="Install Python & npm dependencies before running.")
     parser.add_argument("--skip-tests", action="store_true", help="Skip running the automated test suite.")
-    parser.add_argument("--launch", action="store_true", help="Start the FastAPI + React web server on port 8000.")
-    parser.add_argument("--port", type=int, default=8000, help="Port for --launch (default 8000).")
+    parser.add_argument("--launch", action="store_true", help="Start the web app after preprocessing.")
+    parser.add_argument("--ui", choices=["react", "streamlit"], default="react", help="Which UI to launch with --launch (default: react).")
+    parser.add_argument("--port", type=int, default=8000, help="Port for --launch (default 8000 for React/FastAPI, 8501 for Streamlit).")
     args = parser.parse_args()
 
     total_steps = 6 if args.launch else 5
@@ -150,22 +151,32 @@ def main() -> None:
         run_tests()
 
     if args.launch:
-        _banner(6, total_steps, f"Launching Unified Web Server at http://127.0.0.1:{args.port}")
-        print("Press Ctrl+C to stop.")
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "uvicorn",
-                "api.main:app",
-                "--host",
-                "127.0.0.1",
-                "--port",
-                str(args.port),
-            ],
-            check=True,
-            cwd=str(ROOT),
-        )
+        if args.ui == "streamlit":
+            st_port = 8501 if args.port == 8000 else args.port
+            _banner(6, total_steps, f"Launching Streamlit UI at http://127.0.0.1:{st_port}")
+            print("Press Ctrl+C to stop.")
+            subprocess.run(
+                [sys.executable, "-m", "streamlit", "run", "app.py", "--server.port", str(st_port)],
+                check=True,
+                cwd=str(ROOT),
+            )
+        else:
+            _banner(6, total_steps, f"Launching Unified FastAPI + React UI at http://127.0.0.1:{args.port}")
+            print("Press Ctrl+C to stop.")
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "uvicorn",
+                    "api.main:app",
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    str(args.port),
+                ],
+                check=True,
+                cwd=str(ROOT),
+            )
     else:
         print("\nAll preprocessing steps completed successfully!")
         print("Next step: run `python setup_and_run.py --launch` and open http://127.0.0.1:8000")
